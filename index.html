@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Movie Finder</title>
+
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center p-6">
+    <h2>Built FOR FNB APP ACADEMY PROJECT USING OMDB API</h2>
+    <h1 class="text-4xl font-bold mb- mt-10">🎬 Movie Finder</h1>
+
+    <!-- Search Bar -->
+    <div class="flex w-full max-w-lg mb-8">
+        <input id="searchInput" type="text" placeholder="Search movies..."
+            class="flex-1 p-3 rounded-l-lg text-black outline-none" />
+        <button id="searchBtn" class="bg-red-500 hover:bg-red-600 px-4 py-3 rounded-r-lg font-semibold">
+            Search
+        </button>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <h2 class="text-xl font-semibold">Results:</h2>
+        <p id="results" class="text-lg text-gray-300">0</p>
+    </div>
+
+    <!-- Movie Grid -->
+    <div id="movieGrid" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-full max-w-6xl mt-3.5">
+        <!-- Movies will be injected here -->
+    </div>
+
+    <!-- Movie Modal -->
+    <div id="movieModal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-gray-900 text-white rounded-lg w-11/12 max-w-2xl p-6 relative">
+            <button id="closeModal" class="absolute top-2 right-2 text-red-500 text-xl font-bold">&times;</button>
+
+            <div id="modalContent" class="flex flex-col md:flex-row gap-4">
+                <img id="modalPoster" class="w-full md:w-48 h-auto rounded" src="" alt="Movie Poster" />
+                <div class="flex-1">
+                    <h2 id="modalTitle" class="text-2xl font-bold mb-2">
+                    </h2>
+                    <p id="modalYear" class="text-gray-400 mb-2"></p>
+                    <p id="modalGenre" class="mb-2"></p>
+                    <p id="modalPlot" class="mb-2"></p>
+                    <p id="modalRating" class="font-semibold"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-8 flex gap-4">
+        <button id="prevPage" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded disabled:opacity-40">Prev</button>
+        <button id="nextPage" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded disabled:opacity-40">Next</button>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
